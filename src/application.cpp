@@ -349,6 +349,7 @@ public:
 		add("Services/Modbus", 0, 0, 1);
 		add("Services/MqttLocal", 0, 0, 2);
 		add("Services/NodeRed", 0, 0, 2);
+		add("Services/Ocpp", 0, 0, 1);
 		add("Services/OpportunityLoads", 0, 0, 1);
 		add("Services/Shelly", 0, 0, 1);
 		add("Services/SignalK", 0, 0, 1);
@@ -644,6 +645,9 @@ void Application::manageDaemontoolsServices()
 
 	new DaemonToolsService(mSettings, "/service/dbus-shelly", "Settings/Services/Shelly",
 						   this, QStringList() << "-s" << "dbus-shelly");
+
+	new DaemonToolsService(mSettings, "/service/dbus-ocpp-server", "Settings/Services/Ocpp",
+						   this, QStringList() << "-s" << "dbus-ocpp-server");
 
 	new DaemonToolsService(mSettings, "/service/avahi-autoipd", "Settings/Services/EthernetLinkLocal",
 						   this, QStringList() << "-s" << "avahi-autoipd");
